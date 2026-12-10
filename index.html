@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitin Yadav - Free Fire ID (6968255593)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h2 {
+      margin: 0 0 6px;
+    }
+    .name {
+      margin: 0;
+      color: #cbd5e1;
+    }
+    .uid-box {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 18px 0;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #38bdf8;
+      user-select: all;
+    }
+    button, a.btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .copy-btn {
+      background: #334155;
+      color: #ffffff;
+    }
+    .ffmax-btn {
+      background: #f97316;
+      color: #ffffff;
+    }
+    .ffindia-btn {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .status {
+      font-size: 13px;
+      color: #4ade80;
+      min-height: 18px;
+      margin-top: 10px;
+    }
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Free Fire UID</h2>
+    <p class="name">Nitin Yadav</p>
+
+    <div class="uid-box" id="uidText">6968255593</div>
+
+    <button class="copy-btn" type="button" onclick="copyUID()">UID Copy Karein</button>
+
+    <!-- Free Fire MAX Intent Link -->
+    <a class="btn ffmax-btn" href="intent://#Intent;package=com.dts.freefiremax;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefiremax;end">
+      Free Fire MAX Open Karein
+    </a>
+
+    <!-- Free Fire India Intent Link -->
+    <a class="btn ffindia-btn" href="intent://#Intent;package=com.dts.freefireindia;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefireindia;end">
+      Free Fire India Open Karein
+    </a>
+
+    <div class="status" id="statusMsg"></div>
+
+    <p class="note">
+      Agar game phone mein installed hai to intent se launch ho sakta hai; warna store fallback page khulega. Kisi-kisi browser ya region mein direct intent block ho sakta hai.
+    </p>
+  </div>
+
+  <script>
+    function copyUID() {
+      const uid = document.getElementById("uidText").innerText.trim();
+      const status = document.getElementById("statusMsg");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(uid).then(() => {
+          status.textContent = "UID copy ho gayi: " + uid;
+        }).catch(() => {
+          fallbackCopy(uid, status);
+        });
+      } else {
+        fallbackCopy(uid, status);
+      }
+    }
+
+    function fallbackCopy(uid, status) {
+      const temp = document.createElement("textarea");
+      temp.value = uid;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      status.textContent = "UID copy ho gayi: " + uid;
+    }
+  </script>
+</body>
+</html>
