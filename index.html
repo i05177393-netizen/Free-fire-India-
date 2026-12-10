@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nitin Yadav - Free Fire (6968255593)</title>
+  <title>Nitin Yadav - Free Fire ID (6968255593)</title>
   <style>
     body {
       margin: 0;
@@ -18,7 +18,7 @@
     }
     .card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: #1e293b;
       border-radius: 16px;
       padding: 24px;
@@ -43,30 +43,41 @@
       color: #38bdf8;
       user-select: all;
     }
-    .launch-btn {
+    button, a.btn {
       display: block;
       width: 100%;
       box-sizing: border-box;
-      padding: 14px;
+      padding: 12px;
+      margin-top: 10px;
       border: none;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .copy-btn {
+      background: #334155;
+      color: #ffffff;
+    }
+    .ffindia-btn {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .ffmax-btn {
       background: #f97316;
       color: #ffffff;
-      cursor: pointer;
     }
     .status {
       font-size: 13px;
       color: #4ade80;
-      min-height: 20px;
-      margin-top: 12px;
-      line-height: 1.4;
+      min-height: 18px;
+      margin-top: 10px;
     }
     .note {
       font-size: 12px;
       color: #94a3b8;
-      margin-top: 12px;
+      margin-top: 14px;
       line-height: 1.45;
     }
   </style>
@@ -78,79 +89,49 @@
 
     <div class="uid-box" id="uidText">6968255593</div>
 
-    <button class="launch-btn" type="button" onclick="launchAnyFreeFire()">
-      Free Fire Open Karein
-    </button>
+    <button class="copy-btn" type="button" onclick="copyUID()">UID Copy Karein</button>
+
+    <!-- 1. Free Fire India -->
+    <a class="btn ffindia-btn" href="intent://#Intent;package=com.garena.game.ffi;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.garena.game.ffi;end">
+      Free Fire India Open Karein
+    </a>
+
+    <!-- 2. Free Fire MAX -->
+    <a class="btn ffmax-btn" href="intent://#Intent;package=com.dts.freefiremax;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefiremax;end">
+      Free Fire MAX Open Karein
+    </a>
 
     <div class="status" id="statusMsg"></div>
 
     <p class="note">
-      Ek hi button se Free Fire MAX, Free Fire India, ya Free Fire open karne ki koshish hoti hai. Agar browser popup/intent block kare to link ko Chrome mein kholein.
+      Phone mein jo game installed hai uska button tap karein. Agar app open na ho to link ko Chrome mein khol kar try karein.
     </p>
   </div>
 
   <script>
-    const packages = [
-      "com.dts.freefiremax",
-      "com.garena.game.ffi",
-      "com.dts.freefireth"
-    ];
+    function copyUID() {
+      const uid = document.getElementById("uidText").innerText.trim();
+      const status = document.getElementById("statusMsg");
 
-    function copyUIDSilent(uid) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(uid).catch(() => {});
+        navigator.clipboard.writeText(uid).then(() => {
+          status.textContent = "UID copy ho gayi: " + uid;
+        }).catch(() => {
+          fallbackCopy(uid, status);
+        });
+      } else {
+        fallbackCopy(uid, status);
       }
     }
 
-    function launchAnyFreeFire() {
-      const uid = document.getElementById("uidText").innerText.trim();
-      const status = document.getElementById("statusMsg");
-      copyUIDSilent(uid);
-
-      // Pehla intent turant trigger karein (user click ke directly baad)
-      const primaryPkg = packages[0];
-      const fallbackUrl = encodeURIComponent(
-        "https://play.google.com/store/apps/details?id=" + primaryPkg
-      );
-      status.textContent = "UID copy hui (" + uid + "). Free Fire launch ho raha hai...";
-
-      window.location.href =
-        "intent://#Intent;package=" +
-        primaryPkg +
-        ";S.browser_fallback_url=" +
-        fallbackUrl +
-        ";end";
-
-      // Agar 1.2 sec mein page yahin raha, to agle package (Free Fire India / FF) try karein
-      setTimeout(() => {
-        if (!document.hidden) {
-          const secondPkg = packages[1];
-          const secondFallback = encodeURIComponent(
-            "https://play.google.com/store/apps/details?id=" + secondPkg
-          );
-          window.location.href =
-            "intent://#Intent;package=" +
-            secondPkg +
-            ";S.browser_fallback_url=" +
-            secondFallback +
-            ";end";
-        }
-      }, 1200);
-
-      setTimeout(() => {
-        if (!document.hidden) {
-          const thirdPkg = packages[2];
-          const thirdFallback = encodeURIComponent(
-            "https://play.google.com/store/apps/details?id=" + thirdPkg
-          );
-          window.location.href =
-            "intent://#Intent;package=" +
-            thirdPkg +
-            ";S.browser_fallback_url=" +
-            thirdFallback +
-            ";end";
-        }
-      }, 2400);
+    function fallbackCopy(uid, status) {
+      const temp = document.createElement("textarea");
+      temp.value = uid;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      status.textContent = "UID copy ho gayi: " + uid;
     }
   </script>
 </body>
