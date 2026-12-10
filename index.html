@@ -2,137 +2,552 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nitin Yadav - Free Fire ID (6968255593)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nitin Yadav - Gaming Hub & Free Fire (6968255593)</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
+      font-family: "Segoe UI", Arial, sans-serif;
       color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
       padding: 16px;
+      min-height: 100vh;
+      background-color: #050811;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(249, 115, 22, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.16), transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      animation: bgPulse 8s ease-in-out infinite alternate;
     }
+
+    @keyframes bgPulse {
+      0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0px 0px, 0px 0px; }
+      100% { background-position: 0% 0%, 0% 0%, 0% 0%, 28px 28px, -28px 28px; }
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
     .card {
-      width: 100%;
-      max-width: 390px;
-      background: #1e293b;
-      border-radius: 16px;
-      padding: 24px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(249, 115, 22, 0.08);
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
-    h2 {
-      margin: 0 0 6px;
-    }
-    .name {
-      margin: 0;
-      color: #cbd5e1;
-    }
-    .uid-box {
-      background: #0f172a;
-      padding: 14px;
-      border-radius: 10px;
-      margin: 18px 0;
-      font-size: 20px;
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: bold;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 { margin: 0 0 6px; }
+    .sub { color: #94a3b8; font-size: 13px; margin: 0 0 12px; }
+
+    .uid-box {
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 13px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 1.8px;
       color: #38bdf8;
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.12);
       user-select: all;
     }
-    button, a.btn {
+
+    .btn, button {
       display: block;
       width: 100%;
-      box-sizing: border-box;
       padding: 12px;
-      margin-top: 10px;
+      margin-top: 9px;
       border: none;
-      border-radius: 10px;
-      font-size: 15px;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: bold;
       text-decoration: none;
       cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
+
+    .btn:active, button:active { transform: scale(0.98); }
+
     .copy-btn {
       background: #334155;
-      color: #ffffff;
+      border: 1px solid #475569;
     }
+
     .ffindia-btn {
-      background: #0284c7;
-      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.28);
     }
+
     .ffmax-btn {
-      background: #f97316;
-      color: #ffffff;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.32);
     }
+
     .status {
-      font-size: 13px;
+      font-size: 12px;
       color: #4ade80;
-      min-height: 18px;
+      min-height: 16px;
+      margin-top: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      margin-top: 0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 13px;
+      padding: 10px 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #042017;
+      border-color: #34d399;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid #1e293b;
+      color: #e2e8f0;
+    }
+
+    canvas {
+      background: #020617;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      height: 360px;
+      display: block;
+      margin: 0 auto;
+      touch-action: none;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 22px rgba(2, 6, 23, 0.9);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-top: 10px;
     }
-    .note {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 14px;
-      line-height: 1.45;
+
+    .ctrl-btn {
+      margin-top: 0;
+      background: #1e293b;
+      border: 1px solid #475569;
+      font-size: 16px;
+      padding: 12px 0;
+      user-select: none;
+    }
+
+    .ctrl-btn:active { background: #334155; }
+
+    .start-btn {
+      background: linear-gradient(135deg, #10b981, #22c55e);
+      color: #042017;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Free Fire UID</h2>
-    <p class="name">Nitin Yadav</p>
+  <div class="container">
+    <!-- FREE FIRE PROFILE + SEPARATE LAUNCH BUTTONS -->
+    <div class="card">
+      <div class="badge">Gaming Arena • Nitin Yadav</div>
+      <h2>Free Fire UID</h2>
+      <p class="sub">Apni UID copy karein ya game launch karein</p>
 
-    <div class="uid-box" id="uidText">6968255593</div>
+      <div class="uid-box" id="uidText">6968255593</div>
+      <button class="copy-btn" type="button" onclick="copyUID()">UID Copy Karein</button>
 
-    <button class="copy-btn" type="button" onclick="copyUID()">UID Copy Karein</button>
+      <!-- Alag Button 1: Free Fire India -->
+      <a class="btn ffindia-btn" href="intent://#Intent;package=com.garena.game.ffi;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.garena.game.ffi;end">
+        Free Fire India Open Karein
+      </a>
 
-    <!-- 1. Free Fire India -->
-    <a class="btn ffindia-btn" href="intent://#Intent;package=com.garena.game.ffi;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.garena.game.ffi;end">
-      Free Fire India Open Karein
-    </a>
+      <!-- Alag Button 2: Free Fire MAX -->
+      <a class="btn ffmax-btn" href="intent://#Intent;package=com.dts.freefiremax;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefiremax;end">
+        Free Fire MAX Open Karein
+      </a>
 
-    <!-- 2. Free Fire MAX -->
-    <a class="btn ffmax-btn" href="intent://#Intent;package=com.dts.freefiremax;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefiremax;end">
-      Free Fire MAX Open Karein
-    </a>
+      <div class="status" id="statusMsg"></div>
+    </div>
 
-    <div class="status" id="statusMsg"></div>
+    <!-- MINI GAMES SECTION -->
+    <div class="card">
+      <div class="badge">Instant Play Arcade</div>
+      <h3>Browser Mini Games</h3>
+      <p class="sub">Bina download ke neeche diye gaye games khelein</p>
 
-    <p class="note">
-      Phone mein jo game installed hai uska button tap karein. Agar app open na ho to link ko Chrome mein khol kar try karein.
-    </p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="selectGame('aim', this)">1. FF Aim Trainer</button>
+        <button class="tab-btn" onclick="selectGame('shooter', this)">2. Space Shooter</button>
+        <button class="tab-btn" onclick="selectGame('snake', this)">3. Neon Snake</button>
+        <button class="tab-btn" onclick="selectGame('brick', this)">4. Brick Breaker</button>
+      </div>
+
+      <div class="hud">
+        <span id="hudLeft">Score: 0</span>
+        <span id="hudRight">Best: 0</span>
+      </div>
+
+      <canvas id="gameCanvas" width="360" height="360"></canvas>
+
+      <div class="controls" id="touchControls" style="display:none;">
+        <button class="ctrl-btn" id="btnLeft">◀</button>
+        <button class="ctrl-btn" id="btnAction">FIRE / UP</button>
+        <button class="ctrl-btn" id="btnRight">▶</button>
+      </div>
+
+      <div class="controls" id="snakeControls" style="display:none;">
+        <div></div>
+        <button class="ctrl-btn" onclick="setSnakeDir(0,-1)">▲</button>
+        <div></div>
+        <button class="ctrl-btn" onclick="setSnakeDir(-1,0)">◀</button>
+        <button class="ctrl-btn" onclick="setSnakeDir(0,1)">▼</button>
+        <button class="ctrl-btn" onclick="setSnakeDir(1,0)">▶</button>
+      </div>
+
+      <button class="start-btn" type="button" onclick="startCurrentGame()">Start / Restart Game</button>
+    </div>
   </div>
 
   <script>
     function copyUID() {
       const uid = document.getElementById("uidText").innerText.trim();
       const status = document.getElementById("statusMsg");
-
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(uid).then(() => {
           status.textContent = "UID copy ho gayi: " + uid;
-        }).catch(() => {
-          fallbackCopy(uid, status);
-        });
+        }).catch(() => fallbackCopy(uid, status));
       } else {
         fallbackCopy(uid, status);
       }
     }
 
     function fallbackCopy(uid, status) {
-      const temp = document.createElement("textarea");
-      temp.value = uid;
-      document.body.appendChild(temp);
-      temp.select();
+      const t = document.createElement("textarea");
+      t.value = uid;
+      document.body.appendChild(t);
+      t.select();
       document.execCommand("copy");
-      document.body.removeChild(temp);
+      document.body.removeChild(t);
       status.textContent = "UID copy ho gayi: " + uid;
     }
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const hudLeft = document.getElementById("hudLeft");
+    const hudRight = document.getElementById("hudRight");
+    const touchControls = document.getElementById("touchControls");
+    const snakeControls = document.getElementById("snakeControls");
+
+    let currentGame = "aim";
+    let animId = null;
+    let intervalId = null;
+    let bestScores = { aim: 0, shooter: 0, snake: 0, brick: 0 };
+
+    function stopLoops() {
+      if (animId) cancelAnimationFrame(animId);
+      if (intervalId) clearInterval(intervalId);
+      animId = null;
+      intervalId = null;
+    }
+
+    function selectGame(game, btn) {
+      currentGame = game;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      touchControls.style.display = (game === "shooter" || game === "brick") ? "grid" : "none";
+      snakeControls.style.display = (game === "snake") ? "grid" : "none";
+      startCurrentGame();
+    }
+
+    function startCurrentGame() {
+      stopLoops();
+      if (currentGame === "aim") startAim();
+      else if (currentGame === "shooter") startShooter();
+      else if (currentGame === "snake") startSnake();
+      else if (currentGame === "brick") startBrick();
+    }
+
+    // --- 1. AIM TRAINER ---
+    let target = { x: 180, y: 180, r: 24 };
+    let aimScore = 0, aimTime = 30, aimRunning = false;
+
+    function startAim() {
+      aimScore = 0; aimTime = 30; aimRunning = true;
+      moveTarget();
+      intervalId = setInterval(() => {
+        aimTime--;
+        if (aimTime <= 0) {
+          aimRunning = false;
+          clearInterval(intervalId);
+        }
+      }, 1000);
+      function loop() {
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, 360, 360);
+        hudLeft.textContent = "Score: " + aimScore + " | Time: " + aimTime + "s";
+        hudRight.textContent = "Best: " + bestScores.aim;
+
+        if (aimRunning) {
+          ctx.beginPath();
+          ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#ef4444";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(target.x, target.y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          animId = requestAnimationFrame(loop);
+        } else {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 22px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("Time Over! Score: " + aimScore, 180, 175);
+        }
+      }
+      loop();
+    }
+    function moveTarget() {
+      target.x = 35 + Math.random() * 290;
+      target.y = 35 + Math.random() * 290;
+    }
+
+    // --- 2. SPACE SHOOTER ---
+    let shipX = 160, bullets = [], enemies = [], shootScore = 0, shootAlive = true;
+    let moveDir = 0;
+
+    function startShooter() {
+      shipX = 160; bullets = []; enemies = []; shootScore = 0; shootAlive = true;
+      intervalId = setInterval(() => {
+        if (shootAlive) enemies.push({ x: 20 + Math.random() * 300, y: -20, s: 2 + Math.random() * 1.5 });
+      }, 900);
+
+      function loop() {
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, 360, 360);
+        hudLeft.textContent = "Score: " + shootScore;
+        hudRight.textContent = "Best: " + bestScores.shooter;
+
+        if (!shootAlive) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 22px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("Game Over! Score: " + shootScore, 180, 175);
+          return;
+        }
+
+        shipX = Math.max(10, Math.min(310, shipX + moveDir * 5));
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(shipX, 320, 40, 20);
+
+        ctx.fillStyle = "#facc15";
+        bullets.forEach((b, i) => {
+          b.y -= 7;
+          ctx.fillRect(b.x, b.y, 4, 10);
+          if (b.y < 0) bullets.splice(i, 1);
+        });
+
+        ctx.fillStyle = "#f97316";
+        enemies.forEach((e, ei) => {
+          e.y += e.s;
+          ctx.fillRect(e.x, e.y, 26, 26);
+          if (e.y > 335) shootAlive = false;
+          bullets.forEach((b, bi) => {
+            if (b.x > e.x && b.x < e.x + 26 && b.y > e.y && b.y < e.y + 26) {
+              enemies.splice(ei, 1);
+              bullets.splice(bi, 1);
+              shootScore += 10;
+              if (shootScore > bestScores.shooter) bestScores.shooter = shootScore;
+            }
+          });
+        });
+
+        animId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // --- 3. NEON SNAKE ---
+    let snake = [], food = {}, sDir = { x: 1, y: 0 }, snakeScore = 0;
+    function setSnakeDir(x, y) {
+      if (sDir.x + x !== 0 || sDir.y + y !== 0) sDir = { x, y };
+    }
+    function startSnake() {
+      snake = [{ x: 9, y: 9 }, { x: 8, y: 9 }];
+      sDir = { x: 1, y: 0 };
+      snakeScore = 0;
+      food = { x: 13, y: 9 };
+      const grid = 20;
+
+      intervalId = setInterval(() => {
+        const head = { x: snake[0].x + sDir.x, y: snake[0].y + sDir.y };
+        if (head.x < 0 || head.x >= 18 || head.y < 0 || head.y >= 18 ||
+            snake.some(s => s.x === head.x && s.y === head.y)) {
+          clearInterval(intervalId);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 22px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("Game Over! Score: " + snakeScore, 180, 175);
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          snakeScore += 10;
+          if (snakeScore > bestScores.snake) bestScores.snake = snakeScore;
+          food = { x: Math.floor(Math.random() * 18), y: Math.floor(Math.random() * 18) };
+        } else {
+          snake.pop();
+        }
+
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, 360, 360);
+        hudLeft.textContent = "Score: " + snakeScore;
+        hudRight.textContent = "Best: " + bestScores.snake;
+
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(food.x * grid + 2, food.y * grid + 2, grid - 4, grid - 4);
+
+        ctx.fillStyle = "#10b981";
+        snake.forEach(s => ctx.fillRect(s.x * grid + 1, s.y * grid + 1, grid - 2, grid - 2));
+      }, 150);
+    }
+
+    // --- 4. BRICK BREAKER ---
+    let paddleX = 140, ball = {}, bricks = [], brickScore = 0;
+    function startBrick() {
+      paddleX = 140;
+      ball = { x: 180, y: 260, dx: 3, dy: -3, r: 7 };
+      brickScore = 0;
+      bricks = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 6; c++) {
+          bricks.push({ x: 15 + c * 56, y: 25 + r * 24, w: 50, h: 16, alive: true });
+        }
+      }
+
+      function loop() {
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, 360, 360);
+        hudLeft.textContent = "Score: " + brickScore;
+        hudRight.textContent = "Best: " + bestScores.brick;
+
+        paddleX = Math.max(0, Math.min(280, paddleX + moveDir * 6));
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(paddleX, 330, 80, 12);
+
+        ball.x += ball.dx;
+        ball.y += ball.dy;
+        if (ball.x < ball.r || ball.x > 360 - ball.r) ball.dx *= -1;
+        if (ball.y < ball.r) ball.dy *= -1;
+        if (ball.y > 323 && ball.x > paddleX && ball.x < paddleX + 80) ball.dy = -Math.abs(ball.dy);
+
+        if (ball.y > 360) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 22px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("Game Over! Score: " + brickScore, 180, 175);
+          return;
+        }
+
+        bricks.forEach(b => {
+          if (!b.alive) return;
+          ctx.fillStyle = "#f97316";
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+          if (ball.x > b.x && ball.x < b.x + b.w && ball.y > b.y && ball.y < b.y + b.h) {
+            b.alive = false;
+            ball.dy *= -1;
+            brickScore += 10;
+            if (brickScore > bestScores.brick) bestScores.brick = brickScore;
+          }
+        });
+
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+
+        animId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (360 / rect.width);
+      const y = (e.clientY - rect.top) * (360 / rect.height);
+
+      if (currentGame === "aim" && aimRunning) {
+        const dist = Math.hypot(x - target.x, y - target.y);
+        if (dist <= target.r + 8) {
+          aimScore++;
+          if (aimScore > bestScores.aim) bestScores.aim = aimScore;
+          moveTarget();
+        }
+      } else if (currentGame === "shooter" && shootAlive) {
+        bullets.push({ x: shipX + 18, y: 315 });
+      }
+    });
+
+    const btnLeft = document.getElementById("btnLeft");
+    const btnRight = document.getElementById("btnRight");
+    const btnAction = document.getElementById("btnAction");
+
+    btnLeft.addEventListener("pointerdown", () => moveDir = -1);
+    btnLeft.addEventListener("pointerup", () => moveDir = 0);
+    btnLeft.addEventListener("pointerleave", () => moveDir = 0);
+
+    btnRight.addEventListener("pointerdown", () => moveDir = 1);
+    btnRight.addEventListener("pointerup", () => moveDir = 0);
+    btnRight.addEventListener("pointerleave", () => moveDir = 0);
+
+    btnAction.addEventListener("pointerdown", () => {
+      if (currentGame === "shooter" && shootAlive) {
+        bullets.push({ x: shipX + 18, y: 315 });
+      }
+    });
+
+    startCurrentGame();
   </script>
 </body>
 </html>
